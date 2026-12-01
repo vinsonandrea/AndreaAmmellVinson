@@ -7,6 +7,7 @@ use App\Models\Subscriber;
 use App\Models\TechnicianTeam;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class CoreManagementTest extends TestCase
@@ -86,5 +87,30 @@ class CoreManagementTest extends TestCase
         $this->assertDatabaseHas('repair_logs', [
             'labor_hours' => 2.5,
         ]);
+    }
+
+    public function test_repair_log_ticket_foreign_key_migration_is_idempotent(): void
+    {
+        $migration = require database_path('migrations/2026_12_01_230000_add_ticket_foreign_key_to_repair_logs_table.php');
+        $migration->up();
+
+        $ticketForeignKeys = array_filter(
+            Schema::getForeignKeys('repair_logs'),
+            fn (array $foreignKey) => $foreignKey['columns'] === ['ticket_id']
+                && $foreignKey['foreign_table'] === 'repair_tickets'
+                && $foreignKey['foreign_columns'] === ['ticket_id']
+        );
+
+        $this->assertCount(1, $ticketForeignKeys);
+    }
+
+    public function test_repair_log_table_migration_recovers_when_table_already_exists(): void
+    {
+        $migration = require database_path('migrations/2026_10_23_151735_create_repair_logs_table.php');
+
+        $migration->up();
+
+        $this->assertTrue(Schema::hasTable('repair_logs'));
+        $this->assertTrue(Schema::hasColumn('repair_logs', 'ticket_id'));
     }
 }

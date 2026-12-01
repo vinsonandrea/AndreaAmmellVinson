@@ -18,10 +18,13 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            User::factory()->raw([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ])
+        );
 
         foreach ([['SUB-10001', 'Juan Dela Cruz'], ['SUB-10002', 'Maria Santos'], ['SUB-10003', 'Pedro Reyes']] as [$account, $name]) {
             Subscriber::updateOrCreate(['subscriber_account' => $account], ['subscriber_name' => $name]);
