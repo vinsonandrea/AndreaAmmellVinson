@@ -19,7 +19,11 @@ export default function FiberCabinetForm({
     });
     function submit(event: FormEvent) {
         event.preventDefault();
-        cabinet ? put(`/fiber-cabinets/${cabinet.cabinet_code}`) : post('/fiber-cabinets');
+        if (cabinet) {
+            put(`/fiber-cabinets/${cabinet.cabinet_code}`);
+        } else {
+            post('/fiber-cabinets');
+        }
     }
 
     return (

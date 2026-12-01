@@ -49,7 +49,11 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
             labor_hours: data.labor_hours === '' ? 0 : Number(data.labor_hours),
         }));
 
-        log ? put(`/repair-logs/${log.log_id}`) : post('/repair-logs');
+        if (log) {
+            put(`/repair-logs/${log.log_id}`);
+        } else {
+            post('/repair-logs');
+        }
     }
 
     return (

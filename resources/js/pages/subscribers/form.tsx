@@ -15,7 +15,11 @@ export default function SubscriberForm({ subscriber, generatedAccount }: { subsc
 
     function submit(event: FormEvent) {
         event.preventDefault();
-        subscriber ? put(`/subscribers/${encodeURIComponent(subscriber.subscriber_account)}`) : post('/subscribers');
+        if (subscriber) {
+            put(`/subscribers/${encodeURIComponent(subscriber.subscriber_account)}`);
+        } else {
+            post('/subscribers');
+        }
     }
 
     return (

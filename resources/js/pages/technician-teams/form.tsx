@@ -14,7 +14,11 @@ export default function TechnicianTeamForm({ team }: { team?: TechnicianTeam }) 
 
     function submit(event: FormEvent) {
         event.preventDefault();
-        team ? put(`/technician-teams/${team.team_id}`) : post('/technician-teams');
+        if (team) {
+            put(`/technician-teams/${team.team_id}`);
+        } else {
+            post('/technician-teams');
+        }
     }
 
     return (

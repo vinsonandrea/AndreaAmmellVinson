@@ -13,7 +13,14 @@ export default function RepairTicketForm({ ticket, subscribers = [], cabinets = 
     const { data, setData, post, put, processing, errors } = useForm({
         ticket_number: ticket?.ticket_number ?? '', ticket_type: ticket?.ticket_type ?? '', subscriber_account: ticket?.subscriber_account ?? '', cabinet_code: ticket?.cabinet_code ?? '', team_id: ticket?.team_id ?? '', reported_issue: ticket?.reported_issue ?? '', ticket_status: ticket?.ticket_status ?? 'Open',
     });
-    function submit(event: FormEvent) { event.preventDefault(); ticket ? put(`/repair-tickets/${ticket.ticket_id}`) : post('/repair-tickets'); }
+    function submit(event: FormEvent) {
+        event.preventDefault();
+        if (ticket) {
+            put(`/repair-tickets/${ticket.ticket_id}`);
+        } else {
+            post('/repair-tickets');
+        }
+    }
 
     return (
         <AppLayout breadcrumbs={[{ title: 'Repair Tickets', href: '/repair-tickets' }, { title: ticket ? 'Edit' : 'Create', href: '#' }]}>
