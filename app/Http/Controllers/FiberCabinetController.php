@@ -13,17 +13,17 @@ class FiberCabinetController extends Controller
     {
     }
 
-    public function index()
+    public function index() // CORRECT
     {
         return Inertia::render('fiber-cabinets/index', ['cabinets' => $this->service->getRecords()]);
     }
 
     public function create()
     {
-        return Inertia::render('fiber-cabinets/form', $this->formOptions());
+        return Inertia::render('fiber-cabinets/form');
     }
 
-    public function store(FiberCabinetRequest $request)
+    public function store(FiberCabinetRequest $request) // CORRECT
     {
         $this->service->create($request->validated());
 
@@ -33,7 +33,7 @@ class FiberCabinetController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(FiberCabinet $fiberCabinet)
+    public function show(FiberCabinet $fiberCabinet) // CORRECT
     {
         return Inertia::render('fiber-cabinets/show', [
             'cabinet' => $this->service->find($fiberCabinet->cabinet_code),
@@ -43,10 +43,9 @@ class FiberCabinetController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(FiberCabinet $fiberCabinet)
+    public function edit(FiberCabinet $fiberCabinet) // CORRECT
     {
         return Inertia::render('fiber-cabinets/form', [
-            ...$this->formOptions(),
             'cabinet' => $this->service->find($fiberCabinet->cabinet_code),
         ]);
     }
@@ -69,32 +68,5 @@ class FiberCabinetController extends Controller
         $this->service->delete($fiberCabinet);
 
         return back()->with('success', 'Fiber cabinet deleted.');
-    }
-
-    private function formOptions(): array
-    {
-        return [
-            'cabinetPrefixes' => ['FC-MNL-', 'FC-CEB-', 'FC-DVO-', 'FC-CAG-', 'FC-ILO-', 'FC-BGC-'],
-            'faultLocations' => [
-                'Main Distribution Frame',
-                'Street Fiber Terminal',
-                'Fiber Distribution Point',
-                'Pole-mounted Cabinet',
-                'Underground Vault',
-                'Building Entry Point',
-                'Customer Premises',
-            ],
-            'cabinetTypes' => [
-                'Fiber Distribution Cabinet (FDC) / Primary Hub',
-                'Optical Cross-Connect (OCC) Cabinet',
-                'Fiber Access Terminal (FAT)',
-                'Multi-Service Terminal (MST)',
-                'Outdoor Cabinet / Pedestal',
-                'Outdoor Street Cabinet',
-                'Indoor Cabinet / IDF',
-                'Indoor Main Distribution Frame / MDF',
-                'Aerial / Pole-Mounted Cabinet',
-            ],
-        ];
     }
 }

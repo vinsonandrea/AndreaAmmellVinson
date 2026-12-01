@@ -21,7 +21,7 @@ class FiberCabinetService
     public function find(string $cabinetCode): FiberCabinet
     {
         return FiberCabinet::query()
-            ->with('repairTickets')
+            ->with('repairTickets:ticket_id,cabinet_code,ticket_status')
             ->findOrFail($cabinetCode);
     }
 
@@ -53,7 +53,6 @@ class FiberCabinetService
 
     private function cleanText(mixed $value): string
     {
-        // return is_string($value) ? trim(strip_tags($value)) : '';
         return Str::of($value)->stripTags()->trim()->toString();
     }
 }

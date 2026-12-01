@@ -9,8 +9,8 @@ type RepairLog = {
     repair_start: string | null;
     repair_end: string | null;
     labor_hours: number;
-    splice_count: number;
     notes: string | null;
+    repair_ticket?: { ticket_number: string | null } | null;
 };
 
 export default function RepairLogs({ logs }: { logs: RepairLog[] }) {
@@ -38,7 +38,6 @@ export default function RepairLogs({ logs }: { logs: RepairLog[] }) {
                                 <th className="p-3 text-left">Started</th>
                                 <th className="p-3 text-left">Completed</th>
                                 <th className="p-3 text-left">Labor hours</th>
-                                <th className="p-3 text-left">Splices</th>
                                 <th className="p-3 text-left">Notes / characteristics</th>
                                 <th className="p-3 text-right">Actions</th>
                             </tr>
@@ -47,11 +46,14 @@ export default function RepairLogs({ logs }: { logs: RepairLog[] }) {
                             {logs.map((log) => (
                                 <tr key={log.log_id} className="border-b last:border-0">
                                     <td className="p-3 font-medium">#{log.log_id}</td>
-                                    <td className="p-3">#{log.ticket_id}</td>
+                                    <td className="p-3">
+                                        <Link className="text-primary underline" href={`/repair-tickets/${log.ticket_id}`}>
+                                            {log.repair_ticket?.ticket_number ?? `#${log.ticket_id}`}
+                                        </Link>
+                                    </td>
                                     <td className="p-3">{log.repair_start ?? '-'}</td>
                                     <td className="p-3">{log.repair_end ?? '-'}</td>
                                     <td className="p-3">{log.labor_hours}</td>
-                                    <td className="p-3">{log.splice_count}</td>
                                     <td className="max-w-xs p-3 whitespace-pre-wrap">{log.notes || '-'}</td>
                                     <td className="p-3">
                                         <div className="flex justify-end gap-2">
@@ -78,7 +80,7 @@ export default function RepairLogs({ logs }: { logs: RepairLog[] }) {
                             ))}
                             {logs.length === 0 && (
                                 <tr>
-                                    <td colSpan={8} className="text-muted-foreground p-8 text-center">
+                                    <td colSpan={7} className="text-muted-foreground p-8 text-center">
                                         No repair logs found.
                                     </td>
                                 </tr>

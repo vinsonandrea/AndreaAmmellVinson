@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Subscriber;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 
 class SubscriberService
 {
@@ -20,7 +21,7 @@ class SubscriberService
     public function find(string $subscriberAccount): Subscriber
     {
         return Subscriber::query()
-            ->with('repairTickets')
+            ->with('repairTickets:ticket_id,subscriber_account,ticket_status')
             ->findOrFail($subscriberAccount);
     }
 
@@ -73,6 +74,6 @@ class SubscriberService
 
     private function cleanText(mixed $value): string
     {
-        return is_string($value) ? trim(strip_tags($value)) : '';
+        return Str::of($value)->stripTags()->trim()->toString();
     }
 }

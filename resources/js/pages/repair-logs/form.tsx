@@ -11,18 +11,12 @@ type RepairLog = {
     repair_start: string | null;
     repair_end: string | null;
     labor_hours: number;
-    splice_count: number;
     notes: string | null;
 };
 
 type Ticket = {
     ticket_id: number;
-    subscriber_account: string | null;
-    cabinet_code: string | null;
-    reported_issue: string;
-    ticket_status: string;
-    subscriber?: { subscriber_name: string } | null;
-    fiber_cabinet?: { fault_location: string } | null;
+    ticket_number: string | null;
 };
 
 function datePart(value: string | null): string {
@@ -43,7 +37,6 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
         repair_start: log?.repair_start ?? '',
         repair_end: log?.repair_end ?? '',
         labor_hours: log ? String(log.labor_hours) : '',
-        splice_count: log ? String(log.splice_count) : '',
         notes: log?.notes ?? '',
     });
 
@@ -54,7 +47,6 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
             repair_start: data.repair_start || null,
             repair_end: data.repair_end || null,
             labor_hours: data.labor_hours === '' ? 0 : Number(data.labor_hours),
-            splice_count: data.splice_count === '' ? 0 : Number(data.splice_count),
         }));
 
         log ? put(`/repair-logs/${log.log_id}`) : post('/repair-logs');
@@ -84,8 +76,7 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
                         <option value="">Select a repair ticket</option>
                         {tickets.map((ticket) => (
                             <option key={ticket.ticket_id} value={ticket.ticket_id}>
-                                #{ticket.ticket_id} - {ticket.subscriber?.subscriber_name ?? ticket.subscriber_account ?? 'Unknown subscriber'} -{' '}
-                                {ticket.cabinet_code ?? 'No cabinet'} - {ticket.ticket_status} - {ticket.reported_issue}
+                                {ticket.ticket_number ?? `#${ticket.ticket_id}`}
                             </option>
                         ))}
                     </select>
@@ -155,19 +146,6 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
                     />
                     <p className="text-muted-foreground text-xs">Type a value or use the up/down arrows. Leave blank to save 0.</p>
                     <p className="text-destructive text-sm">{errors.labor_hours}</p>
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="splice_count">Splice count</Label>
-                    <Input
-                        id="splice_count"
-                        type="number"
-                        min="0"
-                        step="1"
-                        value={data.splice_count}
-                        onChange={(event) => setData('splice_count', event.target.value)}
-                    />
-                    <p className="text-muted-foreground text-xs">Type a value or use the up/down arrows. Leave blank to save 0.</p>
-                    <p className="text-destructive text-sm">{errors.splice_count}</p>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="notes">Notes / characteristics</Label>

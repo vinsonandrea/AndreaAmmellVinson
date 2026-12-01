@@ -5,6 +5,8 @@ import { Eye, Pencil, Plus, Trash2 } from 'lucide-react';
 
 type Ticket = {
     ticket_id: number;
+    ticket_number?: string | null;
+    ticket_type?: string | null;
     subscriber_account: string;
     cabinet_code: string;
     reported_issue: string;
@@ -43,7 +45,7 @@ export default function RepairTickets({ tickets }: { tickets: Ticket[] }) {
                         <tbody>
                             {tickets.map((ticket) => (
                                 <tr key={ticket.ticket_id} className="border-b last:border-0">
-                                    <td className="p-3 font-medium">#{ticket.ticket_id}</td>
+                                    <td className="p-3 font-medium">{ticket.ticket_number ?? `#${ticket.ticket_id}`}</td>
                                     <td className="p-3">{ticket.subscriber_account}</td>
                                     <td className="p-3">{ticket.cabinet_code}</td>
                                     <td className="p-3">{ticket.technician_team?.technician_team ?? '-'}</td>

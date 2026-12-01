@@ -26,7 +26,6 @@ class RepairLogRequest extends FormRequest
             'repair_start' => ['nullable', 'date'],
             'repair_end' => ['nullable', 'date', 'after_or_equal:repair_start'],
             'labor_hours' => ['nullable', 'numeric', 'min:0'],
-            'splice_count' => ['nullable', 'integer', 'min:0'],
             'notes' => ['nullable', 'string', 'max:10000'],
         ];
     }

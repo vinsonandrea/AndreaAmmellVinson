@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\RepairLog;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class RepairLogService
@@ -16,7 +17,7 @@ class RepairLogService
     public function getRecords(): Collection
     {
         return RepairLog::query()
-            ->with('repairTicket')
+            ->with('repairTicket:ticket_id,ticket_number')
             ->latest('repair_start')
             ->get();
     }
@@ -25,9 +26,9 @@ class RepairLogService
     {
         return RepairLog::query()
             ->with([
-                'repairTicket.subscriber',
-                'repairTicket.fiberCabinet',
-                'repairTicket.technicianTeam',
+                'repairTicket:ticket_id,ticket_number,subscriber_account,cabinet_code',
+                'repairTicket.subscriber:subscriber_account,subscriber_name',
+                'repairTicket.fiberCabinet:cabinet_code,fault_location',
             ])
             ->findOrFail($logId);
     }
@@ -36,8 +37,7 @@ class RepairLogService
     {
         $data = $this->sanitize($data);
         $laborHours = $data['labor_hours'] ?? 0;
-        $spliceCount = $data['splice_count'] ?? 0;
-        $data['repair_cost'] = $this->calculateRepairCost($laborHours, $spliceCount);
+        $data['repair_cost'] = $this->calculateRepairCost($laborHours);
 
         return RepairLog::create($data);
     }
@@ -46,8 +46,7 @@ class RepairLogService
     {
         $data = $this->sanitize($data);
         $laborHours = $data['labor_hours'] ?? (float) $repairLog->labor_hours;
-        $spliceCount = $data['splice_count'] ?? (int) $repairLog->splice_count;
-        $data['repair_cost'] = $this->calculateRepairCost($laborHours, $spliceCount);
+        $data['repair_cost'] = $this->calculateRepairCost($laborHours);
         $repairLog->update($data);
 
         return $repairLog->refresh();
@@ -78,12 +77,6 @@ class RepairLogService
                 : $this->number($data['labor_hours'], 'labor_hours');
         }
 
-        if (array_key_exists('splice_count', $data)) {
-            $sanitized['splice_count'] = $data['splice_count'] === null
-                ? 0
-                : $this->integer($data['splice_count'], 'splice_count');
-        }
-
         if (array_key_exists('notes', $data)) {
             $sanitized['notes'] = $this->cleanNullableText($data['notes']);
         }
@@ -91,13 +84,9 @@ class RepairLogService
         return $sanitized;
     }
 
-    private function calculateRepairCost(float $laborHours, int $spliceCount): float
+    private function calculateRepairCost(float $laborHours): float
     {
-        return round(
-            ($laborHours * config('fiber-optic.labor_rate_per_hour'))
-                + ($spliceCount * config('fiber-optic.splice_rate')),
-            2
-        );
+        return round($laborHours * config('fiber-optic.labor_rate_per_hour'), 2);
     }
 
     private function integer(mixed $value, string $field): int

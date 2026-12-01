@@ -3,6 +3,8 @@ import { Link } from '@inertiajs/react';
 
 type Ticket = {
     ticket_id: number;
+    ticket_number?: string | null;
+    ticket_type?: string | null;
     subscriber_account: string | null;
     cabinet_code: string | null;
     reported_issue: string;
@@ -16,12 +18,13 @@ type Ticket = {
 export default function RepairTicketShow({ ticket }: { ticket: Ticket }) {
     return (
         <RecordDetail
-            title={`Repair Ticket #${ticket.ticket_id}`}
+            title={`Repair Ticket ${ticket.ticket_number ?? `#${ticket.ticket_id}`}`}
             listTitle="Repair Tickets"
             listHref="/repair-tickets"
             editHref={`/repair-tickets/${ticket.ticket_id}/edit`}
             fields={[
-                { label: 'Ticket number', value: `#${ticket.ticket_id}` },
+                { label: 'Ticket number', value: ticket.ticket_number ?? `#${ticket.ticket_id}` },
+                { label: 'Ticket type', value: ticket.ticket_type },
                 {
                     label: 'Subscriber',
                     value: ticket.subscriber_account ? (

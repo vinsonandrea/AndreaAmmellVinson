@@ -64,14 +64,10 @@ class RepairLogController extends Controller
         return back()->with('success', 'Repair log deleted.');
     }
 
-    private function availableTickets()
+    private function availableTickets() // ACCEPTABLE
     {
         return RepairTicket::query()
-            ->with([
-                'subscriber:subscriber_account,subscriber_name',
-                'fiberCabinet:cabinet_code,fault_location',
-            ])
             ->orderByDesc('ticket_id')
-            ->get(['ticket_id', 'subscriber_account', 'cabinet_code', 'reported_issue', 'ticket_status']);
+            ->get(['ticket_id', 'ticket_number']);
     }
 }

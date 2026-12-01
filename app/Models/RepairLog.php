@@ -15,7 +15,6 @@ class RepairLog extends Model
         'repair_start',
         'repair_end',
         'labor_hours',
-        'splice_count',
         'notes',
         'repair_cost'
     ];

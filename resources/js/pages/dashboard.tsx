@@ -1,7 +1,7 @@
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link } from '@inertiajs/react';
-import { ClipboardList, Network, Ticket, Users, UsersRound } from 'lucide-react';
+import { ClipboardList, Network, Users, UsersRound, Wrench } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -38,26 +38,28 @@ export default function Dashboard({
                         <h2 className="mt-4 text-lg font-semibold">Fiber Cabinets</h2>
                         <p className="text-muted-foreground mt-1 text-sm">View, add, edit, and remove cabinet records.</p>
                     </Link>
-                    <Link href="/repair-tickets" className="bg-card hover:bg-accent rounded-xl border p-6 transition-colors">
-                        <div className="flex items-center justify-between">
-                            <Ticket className="text-primary size-8" />
-                            <span className="text-3xl font-bold">{counts.repairTickets}</span>
-                        </div>
-                        <h2 className="mt-4 text-lg font-semibold">Repair Tickets</h2>
-                        <p className="text-muted-foreground mt-1 text-sm">Track and manage fiber repair requests.</p>
-                    </Link>
                 </div>
                 <section aria-labelledby="related-records-heading">
                     <h2 id="related-records-heading" className="mb-3 text-lg font-semibold">
                         Related records
                     </h2>
-                    <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        <Link
+                            href="/repair-tickets"
+                            className="bg-card hover:bg-accent flex items-center justify-between rounded-xl border p-4 transition-colors"
+                        >
+                            <div className="flex items-center gap-3">
+                                <ClipboardList className="text-muted-foreground size-5" />
+                                <span className="font-medium">Repair Tickets</span>
+                            </div>
+                            <span className="text-xl font-semibold">{counts.repairTickets}</span>
+                        </Link>
                         <Link
                             href="/repair-logs"
                             className="bg-card hover:bg-accent flex items-center justify-between rounded-xl border p-4 transition-colors"
                         >
                             <div className="flex items-center gap-3">
-                                <ClipboardList className="text-muted-foreground size-5" />
+                                <Wrench className="text-muted-foreground size-5" />
                                 <span className="font-medium">Repair Logs</span>
                             </div>
                             <span className="text-xl font-semibold">{counts.repairLogs}</span>

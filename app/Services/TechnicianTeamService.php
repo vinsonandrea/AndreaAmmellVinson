@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\TechnicianTeam;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 
 class TechnicianTeamService
 {
@@ -20,10 +21,7 @@ class TechnicianTeamService
     public function find(int $teamId): TechnicianTeam
     {
         return TechnicianTeam::query()
-            ->with([
-                'repairTickets.subscriber',
-                'repairTickets.fiberCabinet',
-            ])
+            ->with('repairTickets:ticket_id,team_id,ticket_status')
             ->findOrFail($teamId);
     }
 
@@ -47,9 +45,12 @@ class TechnicianTeamService
     private function sanitize(array $data): array
     {
         return [
-            'technician_team' => is_string($data['technician_team'] ?? null)
-                ? trim(strip_tags($data['technician_team']))
-                : '',
+            'technician_team' => $this->cleanText($data['technician_team'] ?? null),
         ];
+    }
+
+    private function cleanText(mixed $value): string
+    {
+        return Str::of($value)->stripTags()->trim()->toString();
     }
 }

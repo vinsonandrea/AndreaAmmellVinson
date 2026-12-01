@@ -27,8 +27,11 @@ class DatabaseSeeder extends Seeder
             Subscriber::updateOrCreate(['subscriber_account' => $account], ['subscriber_name' => $name]);
         }
 
-        foreach ([['FC-MNL-001', 'Main Distribution Frame'], ['FC-MNL-002', 'Street Fiber Terminal'], ['FC-BGC-001', 'Building Entry Point']] as [$code, $location]) {
-            FiberCabinet::updateOrCreate(['cabinet_code' => $code], ['fault_location' => $location]);
+        foreach ([['FC-MNL-001', 'Distribution Frame', 'Main Distribution Frame'], ['FC-MNL-002', 'Fiber Terminal', 'Street Fiber Terminal'], ['FC-BGC-001', 'Entry Point', 'Building Entry Point']] as [$code, $type, $location]) {
+            FiberCabinet::updateOrCreate(
+                ['cabinet_code' => $code],
+                ['cabinet_type' => $type, 'fault_location' => $location]
+            );
         }
 
         foreach (['North Fiber Team', 'Central Fiber Team', 'South Fiber Team'] as $team) {

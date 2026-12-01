@@ -11,6 +11,8 @@ class RepairTicket extends Model
     protected $primaryKey = 'ticket_id';
 
     protected $fillable = [
+        'ticket_number',
+        'ticket_type',
         'subscriber_account',
         'cabinet_code',
         'team_id',

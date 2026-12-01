@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Subscriber extends Model
 {
-    protected $table = 'subscribers';
     protected $primaryKey = 'subscriber_account';
     public $incrementing = false;
     protected $keyType = 'string';

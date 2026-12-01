@@ -7,10 +7,10 @@ type RepairLog = {
     repair_start: string | null;
     repair_end: string | null;
     labor_hours: number;
-    splice_count: number;
     notes: string | null;
     repair_cost: number | string;
     repair_ticket?: {
+        ticket_number: string | null;
         subscriber?: { subscriber_name: string } | null;
         fiber_cabinet?: { fault_location: string } | null;
     } | null;
@@ -28,7 +28,7 @@ export default function RepairLogShow({ log }: { log: RepairLog }) {
                     label: 'Repair ticket',
                     value: (
                         <Link className="text-primary underline" href={`/repair-tickets/${log.ticket_id}`}>
-                            #{log.ticket_id}
+                            {log.repair_ticket?.ticket_number ?? `#${log.ticket_id}`}
                         </Link>
                     ),
                 },
@@ -37,7 +37,6 @@ export default function RepairLogShow({ log }: { log: RepairLog }) {
                 { label: 'Repair start', value: log.repair_start },
                 { label: 'Repair end', value: log.repair_end },
                 { label: 'Labor hours', value: log.labor_hours },
-                { label: 'Splice count', value: log.splice_count },
                 { label: 'Repair cost', value: log.repair_cost },
                 { label: 'Notes / characteristics', value: log.notes },
             ]}

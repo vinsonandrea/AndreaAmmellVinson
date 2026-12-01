@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('repair_logs', function (Blueprint $table) {
-            $table->text('notes')->nullable()->after('splice_count');
+            $table->text('notes')->nullable();
         });
     }
 
