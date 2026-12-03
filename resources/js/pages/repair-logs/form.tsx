@@ -3,7 +3,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { type FormEvent } from 'react';
+import { CalendarDays } from 'lucide-react';
+import { type FormEvent, useRef } from 'react';
 
 type RepairLog = {
     log_id: number;
@@ -23,14 +24,6 @@ function datePart(value: string | null): string {
     return value?.replace(' ', 'T').slice(0, 10) ?? '';
 }
 
-function timePart(value: string | null): string {
-    return value?.replace(' ', 'T').slice(11, 16) ?? '';
-}
-
-function dateTimeValue(date: string, time: string): string {
-    return date ? `${date} ${time || '00:00'}:00` : '';
-}
-
 export default function RepairLogForm({ log, tickets }: { log?: RepairLog; tickets: Ticket[] }) {
     const { data, setData, post, put, transform, processing, errors } = useForm({
         ticket_id: log?.ticket_id ?? '',
@@ -39,6 +32,15 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
         labor_hours: log ? String(log.labor_hours) : '',
         notes: log?.notes ?? '',
     });
+    const repairStartRef = useRef<HTMLInputElement>(null);
+    const repairEndRef = useRef<HTMLInputElement>(null);
+
+    function openDatePicker(input: HTMLInputElement | null) {
+        if (!input) return;
+
+        input.showPicker?.();
+        input.focus();
+    }
 
     function submit(event: FormEvent) {
         event.preventDefault();
@@ -67,7 +69,7 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
             <form onSubmit={submit} className="mx-auto max-w-xl space-y-5 rounded-xl border p-6">
                 <h1 className="text-2xl font-semibold">{log ? 'Edit repair log' : 'Create repair log'}</h1>
                 <p className="text-muted-foreground text-sm">
-                    A repair log records the time and work details for a repair ticket. Select the ticket this work belongs to.
+                    A repair log records the date and work details for a repair ticket. Select the ticket this work belongs to.
                 </p>
                 <div className="space-y-2">
                     <Label htmlFor="ticket_id">Repair ticket</Label>
@@ -88,54 +90,47 @@ export default function RepairLogForm({ log, tickets }: { log?: RepairLog; ticke
                 </div>
                 <div className="space-y-2">
                     <Label>Repair start</Label>
-                    <Label htmlFor="repair_start_date" className="text-muted-foreground text-xs">
-                        Date
-                    </Label>
-                    <Input
-                        id="repair_start_date"
-                        type="date"
-                        value={datePart(data.repair_start)}
-                        onChange={(event) => setData('repair_start', dateTimeValue(event.target.value, timePart(data.repair_start)))}
-                    />
-                    <Label htmlFor="repair_start_time" className="text-muted-foreground text-xs">
-                        Time
-                    </Label>
-                    <Input
-                        id="repair_start_time"
-                        type="time"
-                        value={timePart(data.repair_start)}
-                        onChange={(event) => setData('repair_start', dateTimeValue(datePart(data.repair_start), event.target.value))}
-                        disabled={!datePart(data.repair_start)}
-                    />
+                    <div className="relative">
+                        <Input
+                            id="repair_start_date"
+                            ref={repairStartRef}
+                            type="date"
+                            value={datePart(data.repair_start)}
+                            onChange={(event) => setData('repair_start', event.target.value)}
+                            className="pr-10 [&::-webkit-calendar-picker-indicator]:opacity-0"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => openDatePicker(repairStartRef.current)}
+                            className="text-muted-foreground absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer"
+                            aria-label="Open repair start date picker"
+                        >
+                            <CalendarDays aria-hidden="true" className="size-4" />
+                        </button>
+                    </div>
                     <p className="text-destructive text-sm">{errors.repair_start}</p>
                 </div>
                 <div className="space-y-2">
                     <Label>Repair end</Label>
-                    <Label htmlFor="repair_end_date" className="text-muted-foreground text-xs">
-                        Date
-                    </Label>
-                    <Input
-                        id="repair_end_date"
-                        type="date"
-                        value={datePart(data.repair_end)}
-                        min={datePart(data.repair_start) || undefined}
-                        onChange={(event) => setData('repair_end', dateTimeValue(event.target.value, timePart(data.repair_end)))}
-                    />
-                    <Label htmlFor="repair_end_time" className="text-muted-foreground text-xs">
-                        Time
-                    </Label>
-                    <Input
-                        id="repair_end_time"
-                        type="time"
-                        value={timePart(data.repair_end)}
-                        min={
-                            datePart(data.repair_start) && datePart(data.repair_end) === datePart(data.repair_start)
-                                ? timePart(data.repair_start) || undefined
-                                : undefined
-                        }
-                        onChange={(event) => setData('repair_end', dateTimeValue(datePart(data.repair_end), event.target.value))}
-                        disabled={!datePart(data.repair_end)}
-                    />
+                    <div className="relative">
+                        <Input
+                            id="repair_end_date"
+                            ref={repairEndRef}
+                            type="date"
+                            value={datePart(data.repair_end)}
+                            min={datePart(data.repair_start) || undefined}
+                            onChange={(event) => setData('repair_end', event.target.value)}
+                            className="pr-10 [&::-webkit-calendar-picker-indicator]:opacity-0"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => openDatePicker(repairEndRef.current)}
+                            className="text-muted-foreground absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer"
+                            aria-label="Open repair end date picker"
+                        >
+                            <CalendarDays aria-hidden="true" className="size-4" />
+                        </button>
+                    </div>
                     <p className="text-destructive text-sm">{errors.repair_end}</p>
                 </div>
                 <div className="space-y-2">

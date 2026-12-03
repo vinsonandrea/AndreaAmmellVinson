@@ -13,6 +13,10 @@ type RepairLog = {
     repair_ticket?: { ticket_number: string | null } | null;
 };
 
+function dateOnly(value: string | null): string {
+    return value?.slice(0, 10) ?? '-';
+}
+
 export default function RepairLogs({ logs }: { logs: RepairLog[] }) {
     return (
         <AppLayout breadcrumbs={[{ title: 'Repair Logs', href: '/repair-logs' }]}>
@@ -51,8 +55,8 @@ export default function RepairLogs({ logs }: { logs: RepairLog[] }) {
                                             {log.repair_ticket?.ticket_number ?? `#${log.ticket_id}`}
                                         </Link>
                                     </td>
-                                    <td className="p-3">{log.repair_start ?? '-'}</td>
-                                    <td className="p-3">{log.repair_end ?? '-'}</td>
+                                    <td className="p-3">{dateOnly(log.repair_start)}</td>
+                                    <td className="p-3">{dateOnly(log.repair_end)}</td>
                                     <td className="p-3">{log.labor_hours}</td>
                                     <td className="max-w-xs p-3 whitespace-pre-wrap">{log.notes || '-'}</td>
                                     <td className="p-3">

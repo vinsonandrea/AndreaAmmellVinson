@@ -25,8 +25,8 @@ export default function Dashboard({
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <div className="flex h-full flex-1 flex-col gap-5 rounded-xl p-4">
-                <div>
-                    <h1 className="text-2xl font-semibold">Fiber Network Operations</h1>
+                <div className="rounded-xl border p-6">
+                    <h1 className="text-2xl font-semibold">Telecommunications Fiber Optic Repair Work</h1>
                     <p className="text-muted-foreground mt-1">Manage fiber assets, repair work, and related records from one dashboard.</p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">

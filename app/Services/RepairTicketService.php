@@ -91,7 +91,7 @@ class RepairTicketService
 
         foreach (['repair_start', 'repair_end'] as $field) {
             if (array_key_exists($field, $data)) {
-                $data[$field] = $this->cleanNullableText($data[$field]);
+                $data[$field] = $this->dateOnly($data[$field]);
             }
         }
 
@@ -101,14 +101,14 @@ class RepairTicketService
     private function extractRepairLog(array &$data): array
     {
         $log = [
-            'repair_start' => $this->cleanNullableText($data['repair_start'] ?? null),
+            'repair_start' => $this->dateOnly($data['repair_start'] ?? null),
             'labor_hours' => (float) ($data['labor_hours'] ?? 0),
         ];
 
         unset($data['repair_start'], $data['labor_hours']);
 
         if (($data['ticket_status'] ?? '') === 'Resolved') {
-            $log['repair_end'] = $this->cleanNullableText($data['repair_end'] ?? null) ?? now();
+            $log['repair_end'] = $this->dateOnly($data['repair_end'] ?? null) ?? now()->toDateString();
         } else {
             $log['repair_end'] = null;
         }
@@ -139,5 +139,12 @@ class RepairTicketService
         $cleaned = $this->cleanText($value);
 
         return $cleaned === '' ? null : $cleaned;
+    }
+
+    private function dateOnly(mixed $value): ?string
+    {
+        $cleaned = $this->cleanNullableText($value);
+
+        return $cleaned === null ? null : substr(str_replace('T', ' ', $cleaned), 0, 10);
     }
 }

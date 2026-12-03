@@ -21,7 +21,9 @@ Route::get('/clear-cache', function() {
 });
 
 Route::get('/', function () {
-    return Inertia::render('welcome');
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
 })->name('home');
 
 Route::middleware(['auth'])->group(function () {

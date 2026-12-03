@@ -16,6 +16,10 @@ type RepairLog = {
     } | null;
 };
 
+function dateOnly(value: string | null): string {
+    return value?.slice(0, 10) ?? '-';
+}
+
 export default function RepairLogShow({ log }: { log: RepairLog }) {
     return (
         <RecordDetail
@@ -34,8 +38,8 @@ export default function RepairLogShow({ log }: { log: RepairLog }) {
                 },
                 { label: 'Subscriber', value: log.repair_ticket?.subscriber?.subscriber_name },
                 { label: 'Cabinet fault location', value: log.repair_ticket?.fiber_cabinet?.fault_location },
-                { label: 'Repair start', value: log.repair_start },
-                { label: 'Repair end', value: log.repair_end },
+                { label: 'Repair start', value: dateOnly(log.repair_start) },
+                { label: 'Repair end', value: dateOnly(log.repair_end) },
                 { label: 'Labor hours', value: log.labor_hours },
                 { label: 'Repair cost', value: log.repair_cost },
                 { label: 'Notes / characteristics', value: log.notes },

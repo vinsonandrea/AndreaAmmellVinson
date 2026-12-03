@@ -45,8 +45,8 @@ class RepairTicketRequest extends FormRequest
             'team_id' => ['required', 'integer', 'exists:technician_teams,team_id'],
             'reported_issue' => ['required', 'string', 'max:10000'],
             'ticket_status' => ['required', 'string', 'in:Open,Assigned,In Progress,Resolved,Closed'],
-            'repair_start' => ['nullable', 'date'],
-            'repair_end' => ['nullable', 'date', 'after_or_equal:repair_start'],
+            'repair_start' => ['nullable', 'date_format:Y-m-d'],
+            'repair_end' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:repair_start'],
             'labor_hours' => ['nullable', 'numeric', 'min:0'],
         ];
     }

@@ -67,7 +67,8 @@ class RepairLogService
 
         foreach (['repair_start', 'repair_end'] as $dateField) {
             if (array_key_exists($dateField, $data)) {
-                $sanitized[$dateField] = $this->cleanNullableText($data[$dateField]);
+                $value = $this->cleanNullableText($data[$dateField]);
+                $sanitized[$dateField] = $value === null ? null : substr(str_replace('T', ' ', $value), 0, 10);
             }
         }
 

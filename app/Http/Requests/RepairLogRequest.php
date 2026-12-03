@@ -23,8 +23,8 @@ class RepairLogRequest extends FormRequest
 
         return [
             'ticket_id' => ['required', 'integer', 'exists:repair_tickets,ticket_id', $uniqueTicket],
-            'repair_start' => ['nullable', 'date'],
-            'repair_end' => ['nullable', 'date', 'after_or_equal:repair_start'],
+            'repair_start' => ['nullable', 'date_format:Y-m-d'],
+            'repair_end' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:repair_start'],
             'labor_hours' => ['nullable', 'numeric', 'min:0'],
             'notes' => ['nullable', 'string', 'max:10000'],
         ];
